@@ -48,7 +48,34 @@ public class RF2ReleaseFilesUtilTest {
 	}
 
 	@Test
-	public void multipleInputRootsRetainEffectiveComponentFilter() throws IOException, ReleaseImportException {
+	public void singleSnapshotReleaseWithPackageTypeTagInFileNames() throws IOException, ReleaseImportException {
+		Path release = temporaryFolder.newFolder("release").toPath();
+		createFile(release, "Snapshot/Terminology/sct2_ConceptEdition_Snapshot_INT_20260731.txt");
+		createFile(release, "Snapshot/Terminology/sct2_DescriptionEdition_Snapshot_INT_20260731.txt");
+
+		assertFalse(RF2ReleaseFilesUtil.anyDeltaFilesPresent(Collections.singleton(release.toString())));
+		assertTrue(RF2ReleaseFilesUtil.isSingleSnapshotRelease(Collections.singleton(release.toString())));
+	}
+
+	@Test
+	public void nestedSnapshotReleasesWithPackageTypeTagRetainEffectiveComponentFilter() throws IOException, ReleaseImportException {
+		Path release = temporaryFolder.newFolder("release").toPath();
+		createFile(release, "international/Snapshot/Terminology/sct2_ConceptEdition_Snapshot_INT_20260731.txt");
+		createFile(release, "extension/Snapshot/Terminology/sct2_ConceptExtension_Snapshot_BE1000172_20260915.txt");
+
+		assertFalse(RF2ReleaseFilesUtil.isSingleSnapshotRelease(Collections.singleton(release.toString())));
+	}
+
+	@Test
+	public void deltaWithPackageTypeTagIsDetected() throws IOException, ReleaseImportException {
+		Path release = temporaryFolder.newFolder("release").toPath();
+		createFile(release, "Delta/Refset/Language/der2_cRefsetEdition_LanguageDelta-en_INT_20260801.txt");
+
+		assertTrue(RF2ReleaseFilesUtil.anyDeltaFilesPresent(Collections.singleton(release.toString())));
+	}
+
+	@Test
+	public void multipleInputRootsRetainEffectiveComponentFilter()throws IOException, ReleaseImportException {
 		Path release = temporaryFolder.newFolder("release").toPath();
 		Path dependency = temporaryFolder.newFolder("dependency").toPath();
 		createFile(release, "Snapshot/Terminology/sct2_Concept_Snapshot_AU1000036_20260831.txt");

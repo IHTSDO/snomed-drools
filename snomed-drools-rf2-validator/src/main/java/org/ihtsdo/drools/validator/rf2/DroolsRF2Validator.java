@@ -42,13 +42,15 @@ public class DroolsRF2Validator {
 			new ManualResourceConfiguration(true, false, new ResourceConfiguration.Local("classpath:blank-resource-files"), null);
 	private static final String TAB = "\t";
 	public static final String SCTIDS_REGEX = "[0-9,]+";
+	// Optional release package type tag after the content type, e.g. der2_cRefsetEdition_LanguageSnapshot-en_INT_20260101.txt
+	static final String PACKAGE_TYPE_TAG = "(?:Edition|Extension|Derivative)?";
 
 	public static final LoadingProfile LOADING_PROFILE = LoadingProfile.complete
 			.withoutAllRefsets()
-			.withIncludedReferenceSetFilenamePattern(".*_cRefset_.*Language.*")
-			.withIncludedReferenceSetFilenamePattern(".*_cRefset_.*Association.*")
-			.withIncludedReferenceSetFilenamePattern(".*_sRefset_.*OWL.*")
-			.withIncludedReferenceSetFilenamePattern(".*_scsRefset_.*ComponentAnnotation.*")
+			.withIncludedReferenceSetFilenamePattern(".*_cRefset" + PACKAGE_TYPE_TAG + "_.*Language.*")
+			.withIncludedReferenceSetFilenamePattern(".*_cRefset" + PACKAGE_TYPE_TAG + "_.*Association.*")
+			.withIncludedReferenceSetFilenamePattern(".*_sRefset" + PACKAGE_TYPE_TAG + "_.*OWL.*")
+			.withIncludedReferenceSetFilenamePattern(".*_scsRefset" + PACKAGE_TYPE_TAG + "_.*ComponentAnnotation.*")
 			.withEffectiveComponentFilter();
 	private static final LoadingProfile SINGLE_SNAPSHOT_LOADING_PROFILE =
 			LOADING_PROFILE.withoutEffectiveComponentFilter();

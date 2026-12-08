@@ -13,7 +13,8 @@ import java.util.regex.Pattern;
 
 public class RF2ReleaseFilesUtil {
 
-    private static final Pattern CONCEPT_SNAPSHOT_FILE = Pattern.compile("x?(sct|rel)2_Concept_[^_]*Snapshot_.*\\.txt");
+    // With or without the package type tag after the content type, e.g. sct2_ConceptEdition_Snapshot_INT_20260101.txt
+    private static final Pattern CONCEPT_SNAPSHOT_FILE = Pattern.compile("x?(sct|rel)2_Concept(?:Edition|Extension|Derivative)?_[^_]*Snapshot_.*\\.txt");
     private static final Pattern RF2_DELTA_FILE = Pattern.compile("x?(sct|der|rel)2_.*Delta[^_]*_.*\\.txt");
 
     private RF2ReleaseFilesUtil() {}
